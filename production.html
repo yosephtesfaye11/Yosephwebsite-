@@ -80,14 +80,30 @@
 </div>
 <div>
 <h3>Learn More About Skincare</h3>
-<video controls style="width:100%; max-width:500px; border-radius:10px;">
-  <source src="videoplayback.mp4" type="video/mp4" muted >
+<video controls muted style="width:100%; max-width:500px; border-radius:10px;">
+  <source src="videoplayback.mp4" type="video/mp4">
 </video>
 <h3>Watch a Dermatology Video</h3>
-  <video controls style="width:100%; max-width:500px; border-radius:10px;">
-  <source src="video.mp4" type="video/mp4" muted >
+  <video controls muted style="width:100%; max-width:500px; border-radius:10px;">
+  <source src="video.mp4" type="video/mp4" >
   </video>
 </section>
+  <script>
+// Get all video elements
+const videos = document.querySelectorAll('.my-video');
+
+videos.forEach(video => {
+  video.addEventListener('play', () => {
+    // Pause all other videos
+    videos.forEach(v => {
+      if (v !== video) {
+        v.pause();
+      }
+    });
+  });
+});
+  </script>
+  
 <footer>© 2026 Yoseph Tesfaye</footer>
 </body>
 </html>
