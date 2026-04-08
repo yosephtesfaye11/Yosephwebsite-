@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yoseph Tesfaye - Register</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+<h1>Yoseph Tesfaye</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="production.html">Production</a>
+<a href="gallery.html">Gallery</a>
+<a href="support.html">Support</a>
+<a href="register.html" class="active">Register</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section id="register">
+<div class="card">
+<h2>Register</h2>
+<form id="registerForm">
+<input type="text" id="fullName" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email" required>
+<input type="password" id="password" placeholder="Password" required>
+<button type="submit">Register</button>
+</form>
+<p id="statusMessage"></p>
+</div>
+</section>
+
+<footer>© 2026 Yoseph Tesfaye</footer>
+
+<script>
+// Save users to localStorage
+document.getElementById('registerForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('fullName').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value.trim();
+  
+  if(!name || !email || !password){
+    alert("Please fill in all fields.");
+    return;
+  }
+  
+  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if(!email.match(emailPattern)){
+    alert("Invalid email."); return;
+  }
+  
+  if(password.length < 6){ alert("Password must be at least 6 characters."); return; }
+
+  // Get current users
+  const users = JSON.parse(localStorage.getItem('users') || '[]');
+  users.push({name, email, password});
+  localStorage.setItem('users', JSON.stringify(users));
+
+  document.getElementById('statusMessage').textContent = "Registration successful!";
+  this.reset();
+});
+</script>
+</body>
+</html>
