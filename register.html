@@ -3,11 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Yoseph Tesfaye - Register</title>
+<title>Register</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header>
 <h1>Yoseph Tesfaye</h1>
 <nav>
@@ -20,50 +19,61 @@
 <a href="contact.html">Contact</a>
 </nav>
 </header>
-
+  
 <section id="register">
 <div class="card">
 <h2>Register</h2>
+
 <form id="registerForm">
 <input type="text" id="fullName" placeholder="Full Name" required>
 <input type="email" id="email" placeholder="Email" required>
 <input type="password" id="password" placeholder="Password" required>
 <button type="submit">Register</button>
 </form>
+
 <p id="statusMessage"></p>
 </div>
 </section>
 
-<footer>© 2026 Yoseph Tesfaye</footer>
+<!-- Firebase SDK -->
+<script type="module">
 
-<script>
-// Save users to localStorage
+// Import Firebase
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword } 
+from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+// 🔴 PASTE YOUR FIREBASE CONFIG HERE
+const firebaseConfig = {
+  apiKey: "YOUR_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  projectId: "YOUR_PROJECT_ID",
+  appId: "YOUR_APP_ID"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+// Register user
 document.getElementById('registerForm').addEventListener('submit', function(e){
   e.preventDefault();
-  const name = document.getElementById('fullName').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const password = document.getElementById('password').value.trim();
-  
-  if(!name || !email || !password){
-    alert("Please fill in all fields.");
-    return;
-  }
-  
-  const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
-  if(!email.match(emailPattern)){
-    alert("Invalid email."); return;
-  }
-  
-  if(password.length < 6){ alert("Password must be at least 6 characters."); return; }
 
-  // Get current users
-  const users = JSON.parse(localStorage.getItem('users') || '[]');
-  users.push({name, email, password});
-  localStorage.setItem('users', JSON.stringify(users));
+  const email = document.getElementById('email').value;
+  const password = document.getElementById('password').value;
 
-  document.getElementById('statusMessage').textContent = "Registration successful!";
-  this.reset();
+  createUserWithEmailAndPassword(auth, email, password)
+  .then((userCredential) => {
+      document.getElementById("statusMessage").textContent = "Registration successful!";
+      this.reset();
+  })
+  .catch((error) => {
+      document.getElementById("statusMessage").textContent = error.message;
+  });
+
 });
+
 </script>
+
 </body>
 </html>
