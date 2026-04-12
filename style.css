@@ -220,3 +220,7 @@ header {
 .contact-icon:active i {
   transform: scale(1.1);   /* slight zoom effect */
 }
+. photo {
+  max-width: 100%; /* Never wider than the box it is in */
+  height: auto;     /* Stays in proportion */
+}
